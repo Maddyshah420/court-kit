@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout & Order Tracker — COURT/KIT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <style>
+    .checkout-shell {
+      padding: 2rem 0 4.5rem;
+    }
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+    .box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .box-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
+    }
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .field input {
+      min-height: 44px;
+      padding: 0 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-page);
+    }
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid #eceae2;
+      font-size: 0.9rem;
+    }
+    .promo-row {
+      display: flex;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .promo-row input {
+      flex: 1;
+      min-height: 42px;
+      padding: 0 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-page);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+    }
+    .totals-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .tot-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .tot-line strong {
+      font-family: var(--font-mono);
+      color: var(--text-main);
+    }
+    .tot-grand {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 0.7rem;
+      margin-top: 0.4rem;
+      border-top: 2px solid var(--bg-ink);
+      font-weight: 700;
+    }
+    .tot-grand strong {
+      font-family: var(--font-display);
+      font-size: 2rem;
+    }
+    .error-banner {
+      display: none;
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      padding: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .error-banner.show {
+      display: block;
+    }
+    .receipt-card {
+      background: var(--bg-ink);
+      color: var(--text-on-dark);
+      border: 1px solid var(--border-dark);
+      padding: 1.75rem;
+      border-radius: var(--radius);
+    }
+    .tracker-bar {
+      margin-top: 2.25rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    @media (max-width: 860px) {
+      .checkout-grid,
+      .form-2col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">COURT<span>/</span>KIT</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/static/studio.html">Jersey Studio</a>
+        <a href="/static/shop.html">Shop Gear</a>
+        <a href="/static/checkout.html" class="active">Checkout</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="open-cart-btn" class="icon-btn" type="button">
+          BAG <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <button id="mobile-menu-btn" class="icon-btn menu-toggle" type="button">MENU</button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="mobile-menu">
+      <a href="/">Home</a>
+      <a href="/static/studio.html">Jersey Studio</a>
+      <a href="/static/shop.html">Shop Gear</a>
+      <a href="/static/checkout.html">Checkout</a>
+    </nav>
+  </header>
+
+  <main class="checkout-shell">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:1.5rem;">
+        <div>
+          <div class="section-sub">SERVER-VERIFIED MONGODB ORDER ENGINE</div>
+          <h1 style="font-family:var(--font-display); font-size:clamp(2.2rem, 4.5vw, 3.2rem); text-transform:uppercase; line-height:1;">
+            Checkout
+          </h1>
+        </div>
+      </div>
+
+      <!-- Receipt View (shown after order placement or tracker lookup) -->
+      <section id="receipt-section" style="display:none; margin-bottom:2rem;"></section>
+
+      <!-- Main Checkout Form + Summary -->
+      <div id="checkout-workspace" class="checkout-grid">
+        <form id="checkout-form" class="box">
+          <h2 class="box-title">Delivery & Captain Contact</h2>
+          <div id="checkout-error" class="error-banner"></div>
+
+          <div class="field">
+            <label for="c-name">Full Name</label>
+            <input id="c-name" type="text" required minlength="2" placeholder="Madhav Shah" />
+          </div>
+
+          <div class="form-2col">
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input id="c-email" type="email" required placeholder="captain@college.edu" />
+            </div>
+            <div class="field">
+              <label for="c-phone">Phone / WhatsApp</label>
+              <input id="c-phone" type="tel" required minlength="8" placeholder="9876543210" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="c-address">Delivery Address / Hostel / Campus Gate</label>
+            <input id="c-address" type="text" required minlength="5" placeholder="Boys Hostel, Shivajinagar" />
+          </div>
+
+          <div class="field">
+            <label for="c-city">City</label>
+            <input id="c-city" type="text" required minlength="2" placeholder="Pune" />
+          </div>
+
+          <button id="place-order-btn" type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">
+            Confirm Order & Save to MongoDB →
+          </button>
+        </form>
+
+        <aside class="box">
+          <h2 class="box-title">Order Summary</h2>
+          <div id="summary-items"></div>
+
+          <div class="promo-row">
+            <input id="promo-input" type="text" placeholder="SQUAD10 or CAMPUS15" />
+            <button id="apply-promo-btn" type="button" class="btn btn-dark" style="min-height:42px; padding:0 1rem;">Apply</button>
+          </div>
+          <div id="promo-note" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted); margin-bottom:0.75rem;">
+            Free shipping on orders ₹2,500+. Try SQUAD10 (10%) or CAMPUS15 (15%).
+          </div>
+
+          <div class="totals-stack">
+            <div class="tot-line"><span>Subtotal</span><strong id="t-subtotal">₹0</strong></div>
+            <div class="tot-line"><span>Promo Discount</span><strong id="t-discount" style="color:var(--success);">-₹0</strong></div>
+            <div class="tot-line"><span>Shipping</span><strong id="t-shipping">₹0</strong></div>
+            <div class="tot-grand"><span>TOTAL</span><strong id="t-total">₹0</strong></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Order Tracker -->
+      <section class="tracker-bar">
+        <div>
+          <div class="section-sub">ALREADY ORDERED?</div>
+          <strong style="font-family:var(--font-display); font-size:1.45rem; text-transform:uppercase;">Track Order Receipt by ID</strong>
+        </div>
+        <form id="tracker-form" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <input id="tracker-input" type="text" placeholder="CK-XXXXXX" style="min-height:42px; padding:0 0.8rem; border:1px solid var(--border); font-family:var(--font-mono); text-transform:uppercase;" />
+          <button type="submit" class="btn btn-outline" style="min-height:42px;">Lookup Order</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="brand" style="font-size:1.35rem;">COURT<span>/</span>KIT</div>
+      <div style="font-family:var(--font-mono); font-size:0.75rem;">ATOMIC STOCK DEDUCTION // MONGODB</div>
+    </div>
+  </footer>
+
+  <div id="cart-backdrop" class="drawer-backdrop"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping Bag">
+    <div class="drawer-head">
+      <h3>Kit Bag</h3>
+      <button id="close-cart-btn" class="icon-btn" type="button">CLOSE ✕</button>
+    </div>
+    <div id="cart-items-container" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal" style="font-family:var(--font-mono);">₹0</span>
+      </div>
+      <a href="/static/checkout.html" class="btn btn-primary" style="width:100%;">Refresh Checkout</a>
+    </div>
+  </aside>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    const PROMO_RATES = { SQUAD10: 0.1, CAMPUS15: 0.15 };
+    let appliedPromo = "";
+
+    function renderCheckoutSummary() {
+      const items = CartStore.get();
+      const wrap = document.getElementById("summary-items");
+      const btn = document.getElementById("place-order-btn");
+
+      if (!items.length) {
+        wrap.innerHTML = `
+          <p style="color:var(--text-muted); padding:1rem 0;">
+            Your kit bag is empty. <a href="/static/shop.html" style="text-decoration:underline; font-weight:600;">Browse Gear</a> or
+            <a href="/static/studio.html" style="text-decoration:underline; font-weight:600;">Build a Squad Kit</a>.
+          </p>`;
+        btn.disabled = true;
+      } else {
+        btn.disabled = false;
+        wrap.innerHTML = items
+          .map((i) => {
+            const lineTotal = i.custom_kit_id ? i.line_total : i.unit_price * i.quantity;
+            return `
+              <div class="summary-item">
+                <div>
+                  <div style="font-weight:700;">${i.name}</div>
+                  <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted);">
+                    ${i.variant} × ${i.quantity}
+                  </div>
+                </div>
+                <strong style="font-family:var(--font-mono);">${formatINR(lineTotal)}</strong>
+              </div>`;
+          })
+          .join("");
+      }
+
+      const subtotal = items.reduce(
+        (sum, i) => sum + (i.custom_kit_id ? i.line_total : i.unit_price * i.quantity),
+        0
+      );
+      const rate = PROMO_RATES[appliedPromo] || 0;
+      const discount = Math.round(subtotal * rate);
+      const shipping = subtotal === 0 ? 0 : subtotal >= 2500 ? 0 : 149;
+      const total = subtotal - discount + shipping;
+
+      document.getElementById("t-subtotal").textContent = formatINR(subtotal);
+      document.getElementById("t-discount").textContent = `-${formatINR(discount)}`;
+      document.getElementById("t-shipping").textContent = shipping === 0 ? "FREE" : formatINR(shipping);
+      document.getElementById("t-total").textContent = formatINR(total);
+    }
+
+    function renderReceipt(order) {
+      const sec = document.getElementById("receipt-section");
+      const itemsHtml = (order.items || [])
+        .map(
+          (i) => `
+          <div style="display:flex; justify-content:space-between; gap:1rem; padding:0.55rem 0; border-bottom:1px solid var(--border-dark); font-size:0.9rem;">
+            <div>
+              <strong>${i.name}</strong>
+              <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted-dark);">
+                ${i.variant} × ${i.quantity}
+                ${i.custom_kit_id ? ` • <a href="/api/kits/${i.custom_kit_id}/export.csv" style="color:var(--volt); text-decoration:underline;">Download Roster CSV</a>` : ""}
+              </div>
+            </div>
+            <strong style="font-family:var(--font-mono);">${formatINR(i.line_total)}</strong>
+          </div>`
+        )
+        .join("");
+
+      sec.innerHTML = `
+        <div class="receipt-card">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+            <div>
+              <span class="eyebrow" style="margin-bottom:0.25rem;">ORDER CONFIRMED // SAVED IN MONGODB</span>
+              <h2 style="font-family:var(--font-display); font-size:2.2rem; line-height:1;">RECEIPT ${order.order_id}</h2>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:0.78rem; padding:0.35rem 0.7rem; background:var(--volt); color:var(--bg-ink); height:fit-content; font-weight:700;">
+              STATUS: ${order.status.toUpperCase()}
+            </span>
+          </div>
+
+          <p style="font-size:0.88rem; color:var(--text-muted-dark); margin-bottom:1rem;">
+            Delivering to <strong style="color:var(--text-on-dark);">${order.customer_name}</strong> — ${order.address}, ${order.city} (${order.phone})
+          </p>
+
+          <div style="margin-bottom:1rem;">${itemsHtml}</div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; padding-top:0.5rem;">
+            <div style="font-family:var(--font-mono); font-size:0.82rem; color:var(--text-muted-dark);">
+              Subtotal ${formatINR(order.subtotal)} • Discount -${formatINR(order.discount)} • Shipping ${order.shipping === 0 ? "FREE" : formatINR(order.shipping)}
+            </div>
+            <div style="font-family:var(--font-display); font-size:2rem; color:var(--volt);">
+              PAID: ${formatINR(order.total)}
+            </div>
+          </div>
+        </div>`;
+
+      sec.style.display = "block";
+      sec.scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("apply-promo-btn").addEventListener("click", () => {
+      const code = document.getElementById("promo-input").value.trim().toUpperCase();
+      const note = document.getElementById("promo-note");
+      if (PROMO_RATES[code]) {
+        appliedPromo = code;
+        note.style.color = "var(--success)";
+        note.textContent = `Promo ${code} applied (${Math.round(PROMO_RATES[code] * 100)}% off).`;
+      } else {
+        appliedPromo = "";
+        note.style.color = "var(--danger)";
+        note.textContent = "Invalid promo code. Try SQUAD10 or CAMPUS15.";
+      }
+      renderCheckoutSummary();
+    });
+
+    document.getElementById("checkout-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("checkout-error");
+      errEl.classList.remove("show");
+
+      const items = CartStore.get();
+      if (!items.length) return;
+
+      const btn = document.getElementById("place-order-btn");
+      btn.disabled = true;
+      btn.textContent = "Processing Order...";
+
+      try {
+        const payload = {
+          customer_name: document.getElementById("c-name").value.trim(),
+          email: document.getElementById("c-email").value.trim(),
+          phone: document.getElementById("c-phone").value.trim(),
+          address: document.getElementById("c-address").value.trim(),
+          city: document.getElementById("c-city").value.trim(),
+          promo_code: appliedPromo || null,
+          items: items.map((i) => ({
+            product_id: i.product_id,
+            variant: i.variant || "Standard",
+            quantity: i.quantity,
+            custom_kit_id: i.custom_kit_id || null,
+          })),
+        };
+
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Order failed");
+
+        CartStore.clear();
+        renderCheckoutSummary();
+        renderReceipt(data.order);
+        showToast(`ORDER ${data.order.order_id} CONFIRMED`);
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.add("show");
+      } finally {
+        btn.disabled = CartStore.get().length === 0;
+        btn.textContent = "Confirm Order & Save to MongoDB →";
+      }
+    });
+
+    document.getElementById("tracker-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("tracker-input").value.trim().toUpperCase();
+      if (!id) return;
+      try {
+        const res = await fetch(`/api/orders/${encodeURIComponent(id)}`);
+        if (!res.ok) {
+          showToast(`ORDER ${id} NOT FOUND`);
+          return;
+        }
+        const order = await res.json();
+        renderReceipt(order);
+        showToast(`LOADED ${order.order_id}`);
+      } catch {
+        showToast("LOOKUP FAILED");
+      }
+    });
+
+    // Re-sync summary whenever cart drawer edits items on this page
+    const origSave = CartStore.save.bind(CartStore);
+    CartStore.save = (items) => {
+      origSave(items);
+      renderCheckoutSummary();
+    };
+
+    renderCheckoutSummary();
+  </script>
+</body>
+</html>

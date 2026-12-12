@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COURT/KIT — Custom Teamwear & Jersey Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">COURT<span>/</span>KIT</a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/" class="active">Home</a>
+        <a href="/static/studio.html">Jersey Studio</a>
+        <a href="/static/shop.html">Shop Gear</a>
+        <a href="/static/checkout.html">Checkout</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="open-cart-btn" class="icon-btn" type="button">
+          BAG <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <button id="mobile-menu-btn" class="icon-btn menu-toggle" type="button" aria-label="Toggle Menu">
+          MENU
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="mobile-menu">
+      <a href="/">Home</a>
+      <a href="/static/studio.html">Jersey Studio</a>
+      <a href="/static/shop.html">Shop Gear</a>
+      <a href="/static/checkout.html">Checkout</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">CUSTOM TEAMWEAR ENGINE // BUILT FOR REAL SQUADS</span>
+          <h1>Design Your Squad Kit. Export Print-Ready Rosters.</h1>
+          <p>
+            Skip the messy group chats and spreadsheet typos. Customize front-and-back match jerseys, lock unique player numbers, unlock automatic team bulk pricing, and download a vendor-ready print CSV in seconds.
+          </p>
+          <div class="hero-cta">
+            <a href="/static/studio.html" class="btn btn-volt">Launch Jersey Studio →</a>
+            <a href="/static/shop.html" class="btn btn-outline-light">Browse Ready Gear</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-val">15% OFF</div>
+              <div class="metric-label">12+ Squad Orders</div>
+            </div>
+            <div>
+              <div class="metric-val">0 DUPES</div>
+              <div class="metric-label">Number Validation</div>
+            </div>
+            <div>
+              <div class="metric-val">1-CLICK</div>
+              <div class="metric-label">Vendor CSV Sheet</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-card">
+          <div class="hero-visual-top">
+            <span>LIVE SPEC // VOLLEYBALL MATCH</span>
+            <span style="color: var(--volt);">150 GSM DRY-FIT</span>
+          </div>
+          <div class="hero-svg-stage">
+            <svg viewBox="0 0 240 240" width="220" height="220" aria-label="Custom Volleyball Jersey Preview">
+              <path d="M74 28 L98 28 Q120 48 142 28 L166 28 L210 70 L188 106 L172 92 L172 212 H68 L68 92 L52 106 L30 70 Z" fill="#14213d" stroke="#d4ff00" stroke-width="3" stroke-linejoin="round"/>
+              <polygon points="68,112 120,136 172,112 172,128 120,152 68,128" fill="#d4ff00"/>
+              <text x="120" y="76" text-anchor="middle" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">COURT/KIT</text>
+              <text x="120" y="108" text-anchor="middle" fill="#ffffff" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="42">07</text>
+            </svg>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-muted-dark);">
+              SHAREABLE KIT LINK INCLUDED
+            </span>
+            <a href="/static/studio.html" style="color:var(--volt); font-family:var(--font-mono); font-size:0.78rem; font-weight:700;">
+              CUSTOMIZE →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-strip">
+      <div class="container spec-strip-grid">
+        <div class="spec-cell">
+          <strong>01 / Sublimated Print</strong>
+          <span>Names & numbers fused directly into fabric.</span>
+        </div>
+        <div class="spec-cell">
+          <strong>02 / Roster Guard</strong>
+          <span>Blocks duplicate jersey numbers automatically.</span>
+        </div>
+        <div class="spec-cell">
+          <strong>03 / Shareable IDs</strong>
+          <span>Send teammates a link to verify sizes on mobile.</span>
+        </div>
+        <div class="spec-cell">
+          <strong>04 / Vendor CSV</strong>
+          <span>Instant size breakdown for local jersey printers.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-sub">LIVE FROM MONGODB CATALOG</div>
+            <h2>Featured Match Gear</h2>
+          </div>
+          <a href="/static/shop.html" class="btn btn-outline">View All Gear →</a>
+        </div>
+
+        <div id="featured-grid" class="product-grid">
+          <p style="font-family:var(--font-mono); color:var(--text-muted);">Loading catalog from MongoDB...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="bulk-panel">
+          <div>
+            <span class="eyebrow">TRANSPARENT SQUAD PRICING</span>
+            <h2 style="font-family:var(--font-display); font-size:2.4rem; text-transform:uppercase; line-height:1; margin-bottom:0.75rem;">
+              More Players. Lower Per-Kit Cost.
+            </h2>
+            <p style="color:var(--text-muted-dark); margin-bottom:1.25rem;">
+              Discounts calculate automatically inside the Jersey Studio as you add players to your roster—and stack with campus promo code <strong style="color:var(--volt);">SQUAD10</strong> at checkout.
+            </p>
+            <a href="/static/studio.html" class="btn btn-primary">Build Team Roster</a>
+          </div>
+          <div class="bulk-tiers">
+            <div class="tier-box">
+              <div class="tier-qty">1–5 KITS</div>
+              <div class="tier-off">BASE</div>
+              <div style="font-size:0.78rem; color:var(--text-muted-dark); margin-top:0.35rem;">From ₹699 / kit</div>
+            </div>
+            <div class="tier-box highlight">
+              <div class="tier-qty">6–11 KITS</div>
+              <div class="tier-off">10% OFF</div>
+              <div style="font-size:0.78rem; color:var(--text-muted-dark); margin-top:0.35rem;">Ideal for 6v6 squads</div>
+            </div>
+            <div class="tier-box highlight">
+              <div class="tier-qty">12+ KITS</div>
+              <div class="tier-off">15% OFF</div>
+              <div style="font-size:0.78rem; color:var(--text-muted-dark); margin-top:0.35rem;">Full tournament roster</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="subscribe-box">
+          <div>
+            <div class="section-sub">LIMITED TOURNAMENT DROPS</div>
+            <h3 style="font-family:var(--font-display); font-size:1.8rem; text-transform:uppercase;">Get Restock & Fabric Alerts</h3>
+          </div>
+          <form id="subscribe-form" class="subscribe-form">
+            <input id="subscribe-email" type="email" required placeholder="captain@college.edu" />
+            <button type="submit" class="btn btn-dark">Notify Me</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="brand" style="font-size:1.35rem;">COURT<span>/</span>KIT</div>
+      <div style="font-family:var(--font-mono); font-size:0.75rem;">
+        FASTAPI + MONGODB FULL-STACK SPORTSWEAR STUDIO
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cart-backdrop" class="drawer-backdrop"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping Bag">
+    <div class="drawer-head">
+      <h3>Kit Bag</h3>
+      <button id="close-cart-btn" class="icon-btn" type="button">CLOSE ✕</button>
+    </div>
+    <div id="cart-items-container" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal" style="font-family:var(--font-mono);">₹0</span>
+      </div>
+      <a href="/static/checkout.html" class="btn btn-primary" style="width:100%;">Proceed to Checkout →</a>
+    </div>
+  </aside>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    async function loadFeatured() {
+      const grid = document.getElementById("featured-grid");
+      try {
+        const res = await fetch("/api/products?sort=featured");
+        const data = await res.json();
+        const products = (data.products || []).slice(0, 6);
+
+        if (!products.length) {
+          grid.innerHTML = "<p>No products found. Run py seed.py first.</p>";
+          return;
+        }
+
+        grid.innerHTML = products
+          .map((p) => {
+            const defaultVariant = (p.variants && p.variants[0]) || "Standard";
+            return `
+              <article class="product-card">
+                <a href="/static/product.html?id=${p.id}" class="product-media">
+                  ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
+                  <span class="product-sport">${p.sport}</span>
+                  ${renderProductSVG(p.visual_theme)}
+                </a>
+                <div class="product-body">
+                  <a href="/static/product.html?id=${p.id}" class="product-title">${p.name}</a>
+                  <p class="product-tagline">${p.tagline}</p>
+                  <div class="product-meta">
+                    <span class="price">${formatINR(p.price)}</span>
+                    <span class="stock-tag">${p.stock} IN STOCK</span>
+                  </div>
+                  <div class="card-actions">
+                    <button
+                      type="button"
+                      class="btn btn-dark"
+                      onclick='CartStore.add(${JSON.stringify({
+                        product_id: p.id,
+                        name: p.name,
+                        variant: defaultVariant,
+                        unit_price: p.price,
+                        quantity: 1,
+                      })})'
+                    >
+                      + Add to Bag
+                    </button>
+                    <a href="/static/product.html?id=${p.id}" class="btn btn-outline">Specs</a>
+                  </div>
+                </div>
+              </article>`;
+          })
+          .join("");
+      } catch (err) {
+        grid.innerHTML = "<p style='color:var(--danger);'>Could not reach /api/products.</p>";
+      }
+    }
+
+    document.getElementById("subscribe-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("subscribe-email");
+      const email = input.value.trim();
+      if (!email) return;
+      try {
+        const res = await fetch("/api/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        });
+        if (res.ok) {
+          input.value = "";
+          showToast("SAVED TO MONGODB SUBSCRIBERS");
+        }
+      } catch {
+        showToast("FAILED TO SUBSCRIBE");
+      }
+    });
+
+    loadFeatured();
+  </script>
+</body>
+</html>

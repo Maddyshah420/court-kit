@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — COURT/KIT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <style>
+    .pdp-shell {
+      padding: 2rem 0 6rem;
+    }
+    .breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+    .pdp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+    .pdp-stage {
+      background: var(--bg-ink);
+      border: 1px solid var(--border-dark);
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem;
+      color: var(--text-on-dark);
+    }
+    .pdp-svg-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(1.35);
+    }
+    .pdp-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .pdp-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+    .pdp-price-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .pdp-price {
+      font-family: var(--font-mono);
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    .opt-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+    .opt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .opt-chip {
+      min-height: 42px;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .opt-chip.active {
+      background: var(--bg-ink);
+      color: var(--volt);
+      border-color: var(--bg-ink);
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
+    .spec-table td {
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .spec-table td:first-child {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      width: 38%;
+    }
+    .buy-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .mobile-sticky-bar {
+      display: none;
+    }
+    @media (max-width: 860px) {
+      .pdp-grid {
+        grid-template-columns: 1fr;
+      }
+      .pdp-stage {
+        min-height: 300px;
+      }
+      .mobile-sticky-bar {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--bg-ink);
+        color: var(--text-on-dark);
+        border-top: 1px solid var(--border-dark);
+        padding: 0.75rem 1.25rem;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        z-index: 45;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">COURT<span>/</span>KIT</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/static/studio.html">Jersey Studio</a>
+        <a href="/static/shop.html" class="active">Shop Gear</a>
+        <a href="/static/checkout.html">Checkout</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="open-cart-btn" class="icon-btn" type="button">
+          BAG <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <button id="mobile-menu-btn" class="icon-btn menu-toggle" type="button">MENU</button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="mobile-menu">
+      <a href="/">Home</a>
+      <a href="/static/studio.html">Jersey Studio</a>
+      <a href="/static/shop.html">Shop Gear</a>
+      <a href="/static/checkout.html">Checkout</a>
+    </nav>
+  </header>
+
+  <main class="pdp-shell">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/static/shop.html">← Back to Shop</a>
+        <span>/</span>
+        <span id="crumb-name">Loading...</span>
+      </div>
+
+      <div id="pdp-container">
+        <p style="font-family:var(--font-mono); color:var(--text-muted);">Loading product specs from MongoDB...</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="mobile-sticky-bar" class="mobile-sticky-bar">
+    <div>
+      <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted-dark);">UNIT PRICE</div>
+      <strong id="sticky-price" style="font-family:var(--font-mono); font-size:1.15rem;">₹0</strong>
+    </div>
+    <button id="sticky-add-btn" type="button" class="btn btn-volt" style="flex:1;">+ Add to Bag</button>
+  </div>
+
+  <div id="cart-backdrop" class="drawer-backdrop"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping Bag">
+    <div class="drawer-head">
+      <h3>Kit Bag</h3>
+      <button id="close-cart-btn" class="icon-btn" type="button">CLOSE ✕</button>
+    </div>
+    <div id="cart-items-container" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal" style="font-family:var(--font-mono);">₹0</span>
+      </div>
+      <a href="/static/checkout.html" class="btn btn-primary" style="width:100%;">Proceed to Checkout →</a>
+    </div>
+  </aside>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    let currentProduct = null;
+    let selectedVariant = "";
+    let selectedSize = "M";
+    let quantity = 1;
+
+    function addCurrentProduct() {
+      if (!currentProduct || currentProduct.stock <= 0) return;
+      CartStore.add({
+        product_id: currentProduct.id,
+        name: currentProduct.name,
+        variant: `${selectedVariant} / Size ${selectedSize}`,
+        unit_price: currentProduct.price,
+        quantity,
+      });
+      openCartDrawer();
+    }
+
+    async function loadProduct() {
+      const id = new URLSearchParams(window.location.search).get("id");
+      const container = document.getElementById("pdp-container");
+
+      if (!id) {
+        container.innerHTML = "<p>No product selected. <a href='/static/shop.html' style='text-decoration:underline;'>Return to Shop</a>.</p>";
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/products/${encodeURIComponent(id)}`);
+        if (!res.ok) throw new Error("Not found");
+        const p = await res.json();
+        currentProduct = p;
+        selectedVariant = (p.variants && p.variants[0]) || "Standard";
+
+        document.title = `${p.name} — COURT/KIT`;
+        document.getElementById("crumb-name").textContent = p.name;
+        document.getElementById("sticky-price").textContent = formatINR(p.price);
+
+        const sizes = p.category === "gear" ? ["M", "L", "XL"] : ["XS", "S", "M", "L", "XL", "XXL"];
+        selectedSize = sizes.includes("M") ? "M" : sizes[0];
+
+        const specRows = Object.entries(p.specs || {})
+          .map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`)
+          .join("");
+
+        container.innerHTML = `
+          <div class="pdp-grid">
+            <div class="pdp-stage">
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.74rem; color:var(--volt);">
+                <span>${(p.badge || p.category).toUpperCase()}</span>
+                <span>${p.sport.toUpperCase()}</span>
+              </div>
+              <div class="pdp-svg-wrap">${renderProductSVG(p.visual_theme)}</div>
+              <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted-dark);">
+                PRODUCT ID: ${p.id.toUpperCase()}
+              </div>
+            </div>
+
+            <div class="pdp-info">
+              <div>
+                <h1 class="pdp-title">${p.name}</h1>
+                <p style="color:var(--text-muted); margin-top:0.5rem;">${p.tagline}</p>
+              </div>
+
+              <div class="pdp-price-row">
+                <span class="pdp-price">${formatINR(p.price)}</span>
+                <span class="stock-tag" style="${p.stock <= 0 ? "color:var(--danger);" : ""}">
+                  ${p.stock <= 0 ? "OUT OF STOCK" : `${p.stock} UNITS AVAILABLE`}
+                </span>
+              </div>
+
+              <div>
+                <span class="opt-label">Colorway / Variant</span>
+                <div class="opt-chips" id="variant-chips">
+                  ${(p.variants || ["Standard"])
+                    .map(
+                      (v, i) =>
+                        `<button type="button" class="opt-chip ${i === 0 ? "active" : ""}" data-variant="${v}">${v}</button>`
+                    )
+                    .join("")}
+                </div>
+              </div>
+
+              <div>
+                <span class="opt-label">Size</span>
+                <div class="opt-chips" id="size-chips">
+                  ${sizes
+                    .map(
+                      (s) =>
+                        `<button type="button" class="opt-chip ${s === selectedSize ? "active" : ""}" data-size="${s}">${s}</button>`
+                    )
+                    .join("")}
+                </div>
+              </div>
+
+              <div class="buy-row">
+                <div class="qty-controls" style="height:46px;">
+                  <button type="button" id="qty-minus" style="width:40px; height:44px;">−</button>
+                  <span id="qty-val" style="min-width:36px;">1</span>
+                  <button type="button" id="qty-plus" style="width:40px; height:44px;">+</button>
+                </div>
+                <button type="button" id="pdp-add-btn" class="btn btn-primary" style="flex:1;" ${p.stock <= 0 ? "disabled" : ""}>
+                  ${p.stock <= 0 ? "Out of Stock" : "+ Add to Kit Bag"}
+                </button>
+              </div>
+
+              <div>
+                <span class="opt-label">Technical Specifications</span>
+                <table class="spec-table">${specRows}</table>
+              </div>
+
+              <div style="background:var(--bg-ink); color:var(--text-on-dark); padding:1rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+                <span style="font-size:0.86rem;">Ordering 6+ jerseys with player names & numbers?</span>
+                <a href="/static/studio.html" style="color:var(--volt); font-family:var(--font-mono); font-size:0.78rem; font-weight:700;">OPEN JERSEY STUDIO →</a>
+              </div>
+            </div>
+          </div>`;
+
+        document.getElementById("variant-chips").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-variant]");
+          if (!btn) return;
+          selectedVariant = btn.dataset.variant;
+          document.querySelectorAll("#variant-chips .opt-chip").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+
+        document.getElementById("size-chips").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-size]");
+          if (!btn) return;
+          selectedSize = btn.dataset.size;
+          document.querySelectorAll("#size-chips .opt-chip").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+
+        document.getElementById("qty-minus").addEventListener("click", () => {
+          quantity = Math.max(1, quantity - 1);
+          document.getElementById("qty-val").textContent = quantity;
+        });
+
+        document.getElementById("qty-plus").addEventListener("click", () => {
+          quantity = Math.min(Math.min(30, p.stock || 1), quantity + 1);
+          document.getElementById("qty-val").textContent = quantity;
+        });
+
+        document.getElementById("pdp-add-btn").addEventListener("click", addCurrentProduct);
+        document.getElementById("sticky-add-btn").addEventListener("click", addCurrentProduct);
+      } catch {
+        container.innerHTML = "<p style='color:var(--danger);'>Product not found. <a href='/static/shop.html' style='text-decoration:underline;'>Back to Shop</a>.</p>";
+      }
+    }
+
+    loadProduct();
+  </script>
+</body>
+</html>

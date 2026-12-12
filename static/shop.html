@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Gear — COURT/KIT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <style>
+    .shop-shell {
+      padding: 2rem 0 4.5rem;
+    }
+    .filter-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+      gap: 0.75rem;
+      align-items: end;
+    }
+    .f-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .f-group label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .f-group input,
+    .f-group select {
+      min-height: 42px;
+      padding: 0 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-page);
+      color: var(--text-main);
+    }
+    .shop-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    @media (max-width: 960px) {
+      .filter-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .f-search {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 540px) {
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">COURT<span>/</span>KIT</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/static/studio.html">Jersey Studio</a>
+        <a href="/static/shop.html" class="active">Shop Gear</a>
+        <a href="/static/checkout.html">Checkout</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="open-cart-btn" class="icon-btn" type="button">
+          BAG <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <button id="mobile-menu-btn" class="icon-btn menu-toggle" type="button">MENU</button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="mobile-menu">
+      <a href="/">Home</a>
+      <a href="/static/studio.html">Jersey Studio</a>
+      <a href="/static/shop.html">Shop Gear</a>
+      <a href="/static/checkout.html">Checkout</a>
+    </nav>
+  </header>
+
+  <main class="shop-shell">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:1.25rem;">
+        <div>
+          <div class="section-sub">READY-TO-SHIP MATCH CATALOG</div>
+          <h1 style="font-family:var(--font-display); font-size:clamp(2.2rem, 4.5vw, 3.2rem); text-transform:uppercase; line-height:1;">
+            Shop Court Gear
+          </h1>
+        </div>
+        <a href="/static/studio.html" class="btn btn-volt">Need Custom Squad Kits? →</a>
+      </div>
+
+      <section class="filter-bar" aria-label="Catalog Filters">
+        <div class="f-group f-search">
+          <label for="f-search">Search Gear</label>
+          <input id="f-search" type="search" placeholder="Volleyball, libero, shorts..." />
+        </div>
+        <div class="f-group">
+          <label for="f-sport">Sport</label>
+          <select id="f-sport">
+            <option value="all">All Sports</option>
+            <option value="volleyball">Volleyball</option>
+            <option value="football">Football</option>
+            <option value="basketball">Basketball</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label for="f-category">Category</label>
+          <select id="f-category">
+            <option value="all">All Categories</option>
+            <option value="jerseys">Jerseys</option>
+            <option value="bottoms">Bottoms</option>
+            <option value="gear">Court Gear</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label for="f-price">Max Price</label>
+          <select id="f-price">
+            <option value="">Any Price</option>
+            <option value="700">Up to ₹700</option>
+            <option value="900">Up to ₹900</option>
+            <option value="1000">Up to ₹1,000</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label for="f-sort">Sort By</label>
+          <select id="f-sort">
+            <option value="featured">Featured</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="name">Name (A–Z)</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="shop-meta">
+        <span id="results-count">LOADING CATALOG...</span>
+        <button id="reset-filters" type="button" class="reset-link">Reset Filters</button>
+      </div>
+
+      <div id="shop-grid" class="product-grid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="brand" style="font-size:1.35rem;">COURT<span>/</span>KIT</div>
+      <div style="font-family:var(--font-mono); font-size:0.75rem;">LIVE MONGODB INVENTORY</div>
+    </div>
+  </footer>
+
+  <div id="cart-backdrop" class="drawer-backdrop"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping Bag">
+    <div class="drawer-head">
+      <h3>Kit Bag</h3>
+      <button id="close-cart-btn" class="icon-btn" type="button">CLOSE ✕</button>
+    </div>
+    <div id="cart-items-container" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal" style="font-family:var(--font-mono);">₹0</span>
+      </div>
+      <a href="/static/checkout.html" class="btn btn-primary" style="width:100%;">Proceed to Checkout →</a>
+    </div>
+  </aside>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    const els = {
+      search: document.getElementById("f-search"),
+      sport: document.getElementById("f-sport"),
+      category: document.getElementById("f-category"),
+      maxPrice: document.getElementById("f-price"),
+      sort: document.getElementById("f-sort"),
+      grid: document.getElementById("shop-grid"),
+      count: document.getElementById("results-count"),
+    };
+
+    let catalogCache = [];
+    let debounceTimer = null;
+
+    async function fetchCatalog() {
+      const params = new URLSearchParams();
+      if (els.search.value.trim()) params.set("search", els.search.value.trim());
+      if (els.sport.value !== "all") params.set("sport", els.sport.value);
+      if (els.category.value !== "all") params.set("category", els.category.value);
+      if (els.maxPrice.value) params.set("max_price", els.maxPrice.value);
+      if (els.sort.value !== "featured") params.set("sort", els.sort.value);
+
+      const queryStr = params.toString();
+      window.history.replaceState({}, "", queryStr ? `?${queryStr}` : window.location.pathname);
+
+      els.count.textContent = "QUERYING MONGODB...";
+      try {
+        const res = await fetch(`/api/products${queryStr ? "?" + queryStr : ""}`);
+        const data = await res.json();
+        catalogCache = data.products || [];
+        renderShopGrid();
+      } catch {
+        els.grid.innerHTML = "<p style='color:var(--danger);'>Failed to load products from /api/products.</p>";
+      }
+    }
+
+    function renderShopGrid() {
+      els.count.textContent = `SHOWING ${catalogCache.length} ITEM${catalogCache.length === 1 ? "" : "S"}`;
+
+      if (!catalogCache.length) {
+        els.grid.innerHTML = `
+          <div style="grid-column:1/-1; background:var(--bg-surface); border:1px solid var(--border); padding:2.5rem; text-align:center;">
+            <p style="font-weight:700; margin-bottom:0.4rem;">No gear matches those filters</p>
+            <p style="color:var(--text-muted); font-size:0.9rem;">Try clearing your search or price cap.</p>
+          </div>`;
+        return;
+      }
+
+      els.grid.innerHTML = catalogCache
+        .map((p, idx) => {
+          const outOfStock = p.stock <= 0;
+          return `
+            <article class="product-card">
+              <a href="/static/product.html?id=${encodeURIComponent(p.id)}" class="product-media">
+                ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""} <span class="product-sport">${p.sport}</span> ${renderProductSVG(p.visual_theme)} </a> <div class="product-body"> <a href="/static/product.html?id=${encodeURIComponent(p.id)}" class="product-title">${p.name}</a> <p class="product-tagline">${p.tagline}</p> <div class="product-meta"> <span class="price">${formatINR(p.price)}</span> <span class="stock-tag" style="${outOfStock ? "color:var(--danger);" : ""}"> ${outOfStock ? "OUT OF STOCK" : `${p.stock} IN STOCK`}
+                  </span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-dark" data-add-idx="${idx}" ${outOfStock ? "disabled" : ""}>
+                    ${outOfStock ? "Sold Out" : "+ Add to Bag"}
+                  </button>
+                  <a href="/static/product.html?id=${encodeURIComponent(p.id)}" class="btn btn-outline">Details</a>
+                </div>
+              </div>
+            </article>`;
+        })
+        .join("");
+    }
+
+    els.grid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add-idx]");
+      if (!btn) return;
+      const p = catalogCache[Number(btn.dataset.addIdx)];
+      if (!p) return;
+      CartStore.add({
+        product_id: p.id,
+        name: p.name,
+        variant: (p.variants && p.variants[0]) || "Standard",
+        unit_price: p.price,
+        quantity: 1,
+      });
+    });
+
+    els.search.addEventListener("input", () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(fetchCatalog, 220);
+    });
+
+    [els.sport, els.category, els.maxPrice, els.sort].forEach((el) => {
+      el.addEventListener("change", fetchCatalog);
+    });
+
+    document.getElementById("reset-filters").addEventListener("click", () => {
+      els.search.value = "";
+      els.sport.value = "all";
+      els.category.value = "all";
+      els.maxPrice.value = "";
+      els.sort.value = "featured";
+      fetchCatalog();
+    });
+
+    // Hydrate filters from URL on page load
+    const initial = new URLSearchParams(window.location.search);
+    if (initial.get("search")) els.search.value = initial.get("search");
+    if (initial.get("sport")) els.sport.value = initial.get("sport");
+    if (initial.get("category")) els.category.value = initial.get("category");
+    if (initial.get("max_price")) els.maxPrice.value = initial.get("max_price");
+    if (initial.get("sort")) els.sort.value = initial.get("sort");
+
+    fetchCatalog();
+  </script>
+</body>
+</html>

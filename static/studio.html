@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jersey Studio — COURT/KIT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <link rel="stylesheet" href="/static/css/studio.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand">COURT<span>/</span>KIT</a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/static/studio.html" class="active">Jersey Studio</a>
+        <a href="/static/shop.html">Shop Gear</a>
+        <a href="/static/checkout.html">Checkout</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="open-cart-btn" class="icon-btn" type="button">
+          BAG <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <button id="mobile-menu-btn" class="icon-btn menu-toggle" type="button" aria-label="Toggle Menu">
+          MENU
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="mobile-menu">
+      <a href="/">Home</a>
+      <a href="/static/studio.html">Jersey Studio</a>
+      <a href="/static/shop.html">Shop Gear</a>
+      <a href="/static/checkout.html">Checkout</a>
+    </nav>
+  </header>
+
+  <main class="studio-shell">
+    <div class="container">
+      <div class="studio-topbar">
+        <div>
+          <div class="section-sub">LIVE VECTOR CONFIGURATOR + ROSTER ENGINE</div>
+          <h1>Team Jersey Studio</h1>
+        </div>
+        <form id="load-kit-form" class="load-kit-bar">
+          <input id="load-kit-input" type="text" placeholder="KIT-XXXXXX" aria-label="Saved Kit ID" />
+          <button type="submit" class="btn btn-outline" style="min-height:42px; padding:0 1rem;">Load Kit</button>
+        </form>
+      </div>
+
+      <div class="studio-layout">
+        <!-- Left: Live SVG Stage & Live Price Summary -->
+        <aside class="preview-panel">
+          <div class="preview-header">
+            <span id="preview-spec-tag" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--volt);">
+              VOLLEYBALL // HALF SLEEVE
+            </span>
+            <div class="view-toggle" role="group" aria-label="Jersey View">
+              <button type="button" id="btn-view-front" class="active">FRONT</button>
+              <button type="button" id="btn-view-back">BACK</button>
+            </div>
+          </div>
+
+          <div id="jersey-svg-stage" class="svg-stage"></div>
+
+          <div class="preview-caption">
+            <span id="preview-player-label">PREVIEWING: #07 AARAV (M)</span>
+            <span>CLICK ANY PLAYER ROW TO PREVIEW</span>
+          </div>
+
+          <div class="pricing-summary">
+            <div class="pricing-row">
+              <span>Squad Size</span>
+              <strong id="sum-count">6 Players</strong>
+            </div>
+            <div class="pricing-row">
+              <span>Base Unit Price</span>
+              <strong id="sum-base">₹899</strong>
+            </div>
+            <div class="pricing-row">
+              <span>Bulk Squad Discount</span>
+              <span id="sum-discount" class="discount-pill">10% OFF APPLIED</span>
+            </div>
+            <div class="pricing-row">
+              <span>Effective Price / Jersey</span>
+              <strong id="sum-unit">₹809</strong>
+            </div>
+            <div class="pricing-total">
+              <span>Estimated Squad Total</span>
+              <strong id="sum-total">₹4,854</strong>
+            </div>
+          </div>
+
+          <button id="save-kit-btn" type="button" class="btn btn-volt" style="width:100%;">
+            Save Squad Kit to MongoDB →
+          </button>
+        </aside>
+
+        <!-- Right: Customization Controls & Roster Builder -->
+        <section class="controls-stack">
+          <!-- Step 1: Team Identity & Cut -->
+          <div class="panel-card">
+            <div class="panel-title">
+              <h2>Team Identity & Cut</h2>
+              <span class="panel-step">STEP 01</span>
+            </div>
+
+            <div class="form-grid" style="margin-bottom:1rem;">
+              <div class="field">
+                <label for="team-name">Team / College Name</label>
+                <input id="team-name" type="text" maxlength="40" value="DESPU SPIKERS" />
+              </div>
+              <div class="field">
+                <label for="sport-select">Sport</label>
+                <select id="sport-select">
+                  <option value="volleyball" selected>Volleyball</option>
+                  <option value="football">Football</option>
+                  <option value="basketball">Basketball</option>
+                  <option value="cricket">Cricket</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label>Sleeve Style</label>
+                <div class="chip-group" data-group="sleeve_type">
+                  <button type="button" class="chip-btn active" data-val="half">Half</button>
+                  <button type="button" class="chip-btn" data-val="sleeveless">Sleeveless</button>
+                  <button type="button" class="chip-btn" data-val="full">Full (+₹100)</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Collar Style</label>
+                <div class="chip-group" data-group="collar_type">
+                  <button type="button" class="chip-btn active" data-val="v-neck">V-Neck</button>
+                  <button type="button" class="chip-btn" data-val="round">Round</button>
+                  <button type="button" class="chip-btn" data-val="polo">Polo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Pattern & Colors -->
+          <div class="panel-card">
+            <div class="panel-title">
+              <h2>Pattern & Colorway</h2>
+              <span class="panel-step">STEP 02</span>
+            </div>
+
+            <div class="field" style="margin-bottom:1rem;">
+              <label>Jersey Pattern</label>
+              <div class="chip-group" data-group="pattern">
+                <button type="button" class="chip-btn active" data-val="chevron">Chevron</button>
+                <button type="button" class="chip-btn" data-val="stripes">Vertical Stripes</button>
+                <button type="button" class="chip-btn" data-val="split">Half Split</button>
+                <button type="button" class="chip-btn" data-val="diagonal">Diagonal Sash</button>
+                <button type="button" class="chip-btn" data-val="solid">Clean Solid</button>
+              </div>
+            </div>
+
+            <div class="color-row">
+              <div class="color-box">
+                <label style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">PRIMARY</label>
+                <div class="color-picker-wrap">
+                  <input id="primary-color" type="color" value="#14213d" />
+                  <span id="primary-hex" class="color-hex">#14213D</span>
+                </div>
+              </div>
+              <div class="color-box">
+                <label style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">ACCENT</label>
+                <div class="color-picker-wrap">
+                  <input id="secondary-color" type="color" value="#d4ff00" />
+                  <span id="secondary-hex" class="color-hex">#D4FF00</span>
+                </div>
+              </div>
+              <div class="color-box">
+                <label style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">TEXT / NUM</label>
+                <div class="color-picker-wrap">
+                  <input id="text-color" type="color" value="#ffffff" />
+                  <span id="text-hex" class="color-hex">#FFFFFF</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="preset-row">
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">QUICK PALETTES:</span>
+              <button type="button" class="preset-btn" data-preset="#14213d,#d4ff00,#ffffff">
+                <span class="swatch-dot" style="background:#14213d;"></span><span class="swatch-dot" style="background:#d4ff00;"></span> Navy / Volt
+              </button>
+              <button type="button" class="preset-btn" data-preset="#111315,#ff4d1c,#ffffff">
+                <span class="swatch-dot" style="background:#111315;"></span><span class="swatch-dot" style="background:#ff4d1c;"></span> Obsidian / Orange
+              </button>
+              <button type="button" class="preset-btn" data-preset="#f5f4f0,#1d4ed8,#111315">
+                <span class="swatch-dot" style="background:#f5f4f0;"></span><span class="swatch-dot" style="background:#1d4ed8;"></span> Chalk / Royal
+              </button>
+              <button type="button" class="preset-btn" data-preset="#7f1d1d,#facc15,#ffffff">
+                <span class="swatch-dot" style="background:#7f1d1d;"></span><span class="swatch-dot" style="background:#facc15;"></span> Crimson / Gold
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Fabric Grade -->
+          <div class="panel-card">
+            <div class="panel-title">
+              <h2>Fabric Specification</h2>
+              <span class="panel-step">STEP 03</span>
+            </div>
+
+            <div class="fabric-grid" id="fabric-grid">
+              <button type="button" class="fabric-card" data-fabric="standard_mesh">
+                <strong>Standard Mesh</strong>
+                <span class="fabric-price">₹699 / kit</span>
+                <span class="fabric-desc">140 GSM practice dry-fit. Breathable everyday squad wear.</span>
+              </button>
+              <button type="button" class="fabric-card active" data-fabric="pro_dryfit">
+                <strong>Pro Dry-Fit</strong>
+                <span class="fabric-price">₹899 / kit</span>
+                <span class="fabric-desc">155 GSM honeycomb moisture-wick. Match tournament grade.</span>
+              </button>
+              <button type="button" class="fabric-card" data-fabric="sublimated_elite">
+                <strong>Sublimated Elite</strong>
+                <span class="fabric-price">₹1,149 / kit</span>
+                <span class="fabric-desc">170 GSM 4-way stretch interlock + anti-odor finish.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 4: Team Roster Matrix -->
+          <div class="panel-card">
+            <div class="panel-title">
+              <h2>Squad Roster & Size Matrix</h2>
+              <button id="add-player-btn" type="button" class="btn btn-dark" style="min-height:38px; padding:0 0.9rem; font-size:0.76rem;">
+                + Add Player
+              </button>
+            </div>
+
+            <div class="roster-table-wrap">
+              <table class="roster-table">
+                <thead>
+                  <tr>
+                    <th style="width:36%;">Back Name</th>
+                    <th style="width:14%;">No.</th>
+                    <th style="width:16%;">Size</th>
+                    <th style="width:18%;">Role</th>
+                    <th style="width:16%;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="roster-tbody"></tbody>
+              </table>
+            </div>
+
+            <div id="roster-alert" class="roster-alert"></div>
+            <div id="size-pills" class="size-pills"></div>
+
+            <!-- Shown after saving to MongoDB -->
+            <div id="saved-kit-box" class="saved-kit-box">
+              <div style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:#166534;">
+                SAVED TO MONGODB // KIT ID: <span id="saved-kit-id"></span>
+              </div>
+              <p style="font-size:0.86rem; margin-top:0.3rem; color:#14532d;">
+                Share this link with teammates to confirm their name spelling & sizes, download the vendor print sheet, or add the full squad kit to your bag.
+              </p>
+              <div class="saved-kit-actions">
+                <button id="add-kit-to-bag-btn" type="button" class="btn btn-primary" style="min-height:40px;">
+                  + Add Full Squad to Bag
+                </button>
+                <a id="download-csv-btn" href="#" class="btn btn-dark" style="min-height:40px;">
+                  Download Vendor CSV
+                </a>
+                <button id="copy-share-btn" type="button" class="btn btn-outline" style="min-height:40px;">
+                  Copy Share Link
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="brand" style="font-size:1.35rem;">COURT<span>/</span>KIT</div>
+      <div style="font-family:var(--font-mono); font-size:0.75rem;">
+        LIVE VECTOR STUDIO // MONGODB PERSISTENCE
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cart-backdrop" class="drawer-backdrop"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping Bag">
+    <div class="drawer-head">
+      <h3>Kit Bag</h3>
+      <button id="close-cart-btn" class="icon-btn" type="button">CLOSE ✕</button>
+    </div>
+    <div id="cart-items-container" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal" style="font-family:var(--font-mono);">₹0</span>
+      </div>
+      <a href="/static/checkout.html" class="btn btn-primary" style="width:100%;">Proceed to Checkout →</a>
+    </div>
+  </aside>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/studio.js"></script>
+</body>
+</html>
