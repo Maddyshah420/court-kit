@@ -39,11 +39,17 @@
       color: var(--text-on-dark);
     }
     .pdp-svg-wrap {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform: scale(1.35);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+
+    .pdp-svg-wrap .product-photo {
+    max-height: 360px;
+    object-fit: contain;
     }
     .pdp-info {
       display: flex;

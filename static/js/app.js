@@ -69,8 +69,18 @@ function showToast(message) {
   window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
 }
 
-/* Vector SVG generator for crisp product visuals */
-function renderProductSVG(theme) {
+/* Product image paths (change .jpg to .png or .webp if your files use those extensions) */
+const PRODUCT_IMAGES = {
+  "jersey-libero": "/static/images/jersey-libero.jpg",
+  "jersey-vb": "/static/images/jersey-vb.jpg",
+  "jersey-fb": "/static/images/jersey-fb.jpg",
+  "jersey-bb": "/static/images/jersey-bb.jpg",
+  "shorts": "/static/images/shorts.jpg",
+  "kneepads": "/static/images/kneepads.jpg",
+};
+
+/* Vector SVG fallback if an image isn't added yet */
+function renderFallbackSVG(theme) {
   const palette = {
     "jersey-vb": { base: "#14213d", accent: "#d4ff00", text: "#ffffff", num: "07" },
     "jersey-libero": { base: "#ff4d1c", accent: "#0e1012", text: "#ffffff", num: "01" },
@@ -109,6 +119,18 @@ function renderProductSVG(theme) {
       <polygon points="52,78 90,94 128,78 128,90 90,106 52,90" fill="${c.accent}"/>
       <text x="90" y="66" text-anchor="middle" fill="${c.text}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="30">${c.num}</text>
     </svg>`;
+}
+
+function handleProductImgError(imgEl, theme) {
+  imgEl.outerHTML = renderFallbackSVG(theme);
+}
+
+function renderProductSVG(theme) {
+  const imgSrc = PRODUCT_IMAGES[theme];
+  if (imgSrc) {
+    return `<img class="product-photo" src="${imgSrc}" alt="${theme}" loading="lazy" onerror="handleProductImgError(this, '${theme}')" />`;
+  }
+  return renderFallbackSVG(theme);
 }
 
 function openCartDrawer() {

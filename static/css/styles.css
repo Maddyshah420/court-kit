@@ -405,19 +405,30 @@ select {
 
 .product-media {
   position: relative;
-  background: #eceae2;
+  background: #ffffff;
   border-bottom: 1px solid var(--border);
-  padding: 1.5rem;
-  height: 220px;
+  padding: 2.25rem 1rem 0.75rem; /* Keeps badges clear of the top of the jersey */
+  height: 250px;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+}
+
+.product-photo {
+  max-width: 150%;
+  max-height: 150%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .product-badge {
   position: absolute;
   top: 0.75rem;
   left: 0.75rem;
+  z-index: 2;
   background: var(--bg-ink);
   color: var(--volt);
   font-family: var(--font-mono);
@@ -431,9 +442,12 @@ select {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.2rem 0.45rem;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: var(--text-muted);
+  color: var(--bg-ink);
   text-transform: uppercase;
 }
 

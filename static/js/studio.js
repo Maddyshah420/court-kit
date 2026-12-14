@@ -123,16 +123,24 @@ function renderJerseySVG() {
   const teamName = escapeXml((k.team_name || "COURT/KIT").toUpperCase());
   const jerseyPath = getJerseyPath(k.sleeve_type);
 
-  const labelOverlay =
-    studioState.view === "front"
-      ? `
-        <text x="130" y="96" text-anchor="middle" fill="${k.text_color}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="16" letter-spacing="1.5">${teamName}</text>
-        <text x="130" y="148" text-anchor="middle" fill="${k.text_color}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="52">${numText}</text>
-        <text x="130" y="216" text-anchor="middle" fill="${k.text_color}" opacity="0.7" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">${k.sport.toUpperCase()} // ${k.fabric_grade.replace("_", " ").toUpperCase()}</text>`
-      : `
-        <text x="130" y="92" text-anchor="middle" fill="${k.text_color}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="22" letter-spacing="2">${playerName}</text>
-        <text x="130" y="174" text-anchor="middle" fill="${k.text_color}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="82">${numText}</text>
-        <text x="130" y="216" text-anchor="middle" fill="${k.text_color}" opacity="0.7" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">SIZE ${player.size} // ${escapeXml((player.role || "PLAYER").toUpperCase())}</text>`;
+  const fabricLabels = {
+  standard_mesh: "STANDARD MESH",
+  pro_dryfit: "PRO DRY-FIT",
+  sublimated_elite: "SUBLIMATED ELITE",
+};
+const fabricText = fabricLabels[k.fabric_grade] || "PRO DRY-FIT";
+const roleText = escapeXml((player.role || "PLAYER").toUpperCase().slice(0, 10));
+
+const labelOverlay =
+  studioState.view === "front"
+    ? `
+      <text x="130" y="96" text-anchor="middle" fill="${k.text_color}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="16" letter-spacing="1.5">${teamName}</text>
+      <text x="130" y="148" text-anchor="middle" fill="${k.text_color}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="52">${numText}</text>
+      <text x="130" y="216" text-anchor="middle" fill="${k.text_color}" opacity="0.78" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="1">${fabricText}</text>`
+    : `
+      <text x="130" y="92" text-anchor="middle" fill="${k.text_color}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="22" letter-spacing="2">${playerName}</text>
+      <text x="130" y="174" text-anchor="middle" fill="${k.text_color}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="82">${numText}</text>
+      <text x="130" y="216" text-anchor="middle" fill="${k.text_color}" opacity="0.78" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="0.8">SIZE ${player.size} • ${roleText}</text>`;
 
   document.getElementById("jersey-svg-stage").innerHTML = `
     <svg viewBox="0 0 260 256" width="275" height="270" role="img" aria-label="Custom Jersey ${studioState.view} view">
@@ -267,7 +275,7 @@ async function saveKitToMongo() {
 
   const btn = document.getElementById("save-kit-btn");
   btn.disabled = true;
-  btn.textContent = "Saving to MongoDB...";
+  btn.textContent = "Saving Squad Kit...";
 
   try {
     const payload = {
@@ -293,12 +301,12 @@ async function saveKitToMongo() {
     }
 
     showSavedKitBanner(data.kit);
-    showToast(`SAVED ${data.kit.kit_id} TO MONGODB`);
+    showToast(`SAVED KIT ${data.kit.kit_id}`);
   } catch (err) {
     showToast(err.message.toUpperCase());
   } finally {
     btn.disabled = false;
-    btn.textContent = "Save Squad Kit to MongoDB →";
+    btn.textContent = "Save Squad Kit →";
   }
 }
 

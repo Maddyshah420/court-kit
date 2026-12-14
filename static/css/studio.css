@@ -106,9 +106,19 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--text-muted-dark);
+}
+
+.preview-caption span {
+  white-space: nowrap;
+}
+
+#preview-player-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .pricing-summary {
