@@ -1140,3 +1140,93 @@ select {
 .icon-btn.bag-impact {
   animation: bagImpact 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* === Bonus A: Homepage Drop Curtain Intro === */
+.drop-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.curtain-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: var(--bg-ink, #0e1012);
+  transition: transform 0.42s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.curtain-top {
+  top: 0;
+  border-bottom: 1px solid rgba(212, 255, 0, 0.28);
+}
+
+.curtain-bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(212, 255, 0, 0.28);
+}
+
+.curtain-slash {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--volt, #d4ff00);
+  box-shadow: 0 0 22px 3px rgba(212, 255, 0, 0.9);
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: left center;
+  animation: curtainSlash 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.curtain-brand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.92);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 5.4rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  background: var(--bg-ink, #0e1012);
+  padding: 0.1rem 1.25rem;
+  white-space: nowrap;
+  opacity: 0;
+  animation: curtainBrandIn 0.3s ease 0.08s forwards;
+  transition: opacity 0.18s ease, transform 0.22s ease;
+}
+
+.curtain-brand span {
+  color: var(--volt, #d4ff00);
+}
+
+.drop-curtain.is-open .curtain-top {
+  transform: translateY(-102%);
+}
+
+.drop-curtain.is-open .curtain-bottom {
+  transform: translateY(102%);
+}
+
+.drop-curtain.is-open .curtain-slash,
+.drop-curtain.is-open .curtain-brand {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+@keyframes curtainSlash {
+  to {
+    transform: translateY(-50%) scaleX(1);
+  }
+}
+
+@keyframes curtainBrandIn {
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}

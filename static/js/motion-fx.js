@@ -574,4 +574,73 @@ function initFlyToBag() {
 
 initSpotlightCards();
 initFlyToBag();
+/* === Bonus A: Homepage 0.8s Drop Curtain Intro === */
+function initDropCurtain() {
+  if (reduceMotion || !document.querySelector(".hero")) return;
+
+  // Optional: uncomment the next 2 lines later if you only want this once per browser tab session
+  // if (sessionStorage.getItem("ck_intro_seen")) return;
+  // sessionStorage.setItem("ck_intro_seen", "1");
+
+  const curtain = document.createElement("div");
+  curtain.className = "drop-curtain";
+  curtain.innerHTML = `
+    <div class="curtain-panel curtain-top"></div>
+    <div class="curtain-panel curtain-bottom"></div>
+    <div class="curtain-slash"></div>
+    <div class="curtain-brand">COURT <span>/</span> KIT</div>
+  `;
+  document.body.appendChild(curtain);
+
+  setTimeout(() => {
+    curtain.classList.add("is-open");
+  }, 1550);
+
+  setTimeout(() => {
+    curtain.remove();
+  }, 2020);
+}
+
+/* === Bonus B: Jersey Studio Laser Scan Sweep === */
+function attachStudioLaserScan() {
+  if (!window.MotionFX) return;
+
+  window.MotionFX.scanStudioJersey = function (tagText = "SPEC SYNCED") {
+    if (reduceMotion) return;
+    const stage = document.getElementById("jersey-svg-stage");
+    if (!stage) return;
+
+    stage.querySelectorAll(".studio-laser-beam, .studio-scan-tag").forEach((el) => el.remove());
+
+    const beam = document.createElement("div");
+    beam.className = "studio-laser-beam";
+
+    const tag = document.createElement("div");
+    tag.className = "studio-scan-tag";
+    tag.textContent = tagText;
+
+    stage.classList.add("is-scanning");
+    stage.appendChild(beam);
+    stage.appendChild(tag);
+
+    setTimeout(() => {
+      beam.remove();
+      stage.classList.remove("is-scanning");
+    }, 580);
+
+    setTimeout(() => {
+      tag.remove();
+    }, 860);
+  };
+
+  // Wire laser scan into existing popJersey() calls automatically
+  const basePopJersey = window.MotionFX.popJersey;
+  window.MotionFX.popJersey = function () {
+    basePopJersey();
+    window.MotionFX.scanStudioJersey("SPEC SYNCED");
+  };
+}
+
+initDropCurtain();
+attachStudioLaserScan();
 initScrollReveals();

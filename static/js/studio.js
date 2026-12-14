@@ -334,6 +334,7 @@ async function saveKitToMongo() {
     }
 
     showSavedKitBanner(data.kit);
+    window.MotionFX?.scanStudioJersey(`LOCKED // ${data.kit.kit_id}`);
     showToast(`SAVED KIT ${data.kit.kit_id}`);
   } catch (err) {
     showToast(err.message.toUpperCase());
