@@ -31,6 +31,8 @@ const studioState = {
   },
 };
 
+let lastSquadTotal = null;
+
 function escapeXml(str) {
   const map = {
     "&": "&" + "amp;",
@@ -112,6 +114,30 @@ function getCollarSvg(collarType, secondary) {
   return `<polyline points="104,34 130,68 156,34" fill="none" stroke="${secondary}" stroke-width="6" stroke-linejoin="round"/>`;
 }
 
+function flipJerseyTo(nextView) {
+  if (studioState.view === nextView) {
+    renderJerseySVG();
+    return;
+  }
+
+  const applyView = () => {
+    studioState.view = nextView;
+    document.getElementById("btn-view-front").classList.toggle("active", nextView === "front");
+    document.getElementById("btn-view-back").classList.toggle("active", nextView === "back");
+    renderJerseySVG();
+  };
+
+  if (window.MotionFX) {
+    window.MotionFX.flipJersey(applyView);
+  } else {
+    applyView();
+  }
+}
+
+function popJerseyStage() {
+  window.MotionFX?.popJersey();
+}
+
 function renderJerseySVG() {
   const k = studioState.kit;
   const player =
@@ -124,23 +150,23 @@ function renderJerseySVG() {
   const jerseyPath = getJerseyPath(k.sleeve_type);
 
   const fabricLabels = {
-  standard_mesh: "STANDARD MESH",
-  pro_dryfit: "PRO DRY-FIT",
-  sublimated_elite: "SUBLIMATED ELITE",
-};
-const fabricText = fabricLabels[k.fabric_grade] || "PRO DRY-FIT";
-const roleText = escapeXml((player.role || "PLAYER").toUpperCase().slice(0, 10));
+    standard_mesh: "STANDARD MESH",
+    pro_dryfit: "PRO DRY-FIT",
+    sublimated_elite: "SUBLIMATED ELITE",
+  };
+  const fabricText = fabricLabels[k.fabric_grade] || "PRO DRY-FIT";
+  const roleText = escapeXml((player.role || "PLAYER").toUpperCase().slice(0, 10));
 
-const labelOverlay =
-  studioState.view === "front"
-    ? `
-      <text x="130" y="96" text-anchor="middle" fill="${k.text_color}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="16" letter-spacing="1.5">${teamName}</text>
-      <text x="130" y="148" text-anchor="middle" fill="${k.text_color}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="52">${numText}</text>
-      <text x="130" y="216" text-anchor="middle" fill="${k.text_color}" opacity="0.78" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="1">${fabricText}</text>`
-    : `
-      <text x="130" y="92" text-anchor="middle" fill="${k.text_color}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="22" letter-spacing="2">${playerName}</text>
-      <text x="130" y="174" text-anchor="middle" fill="${k.text_color}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="82">${numText}</text>
-      <text x="130" y="216" text-anchor="middle" fill="${k.text_color}" opacity="0.78" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="0.8">SIZE ${player.size} • ${roleText}</text>`;
+  const labelOverlay =
+    studioState.view === "front"
+      ? `
+        <text x="130" y="96" text-anchor="middle" fill="${k.text_color}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="16" letter-spacing="1.5">${teamName}</text>
+        <text x="130" y="148" text-anchor="middle" fill="${k.text_color}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="52">${numText}</text>
+        <text x="130" y="216" text-anchor="middle" fill="${k.text_color}" opacity="0.78" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="1">${fabricText}</text>`
+      : `
+        <text x="130" y="92" text-anchor="middle" fill="${k.text_color}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="22" letter-spacing="2">${playerName}</text>
+        <text x="130" y="174" text-anchor="middle" fill="${k.text_color}" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="82">${numText}</text>
+        <text x="130" y="216" text-anchor="middle" fill="${k.text_color}" opacity="0.78" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="0.8">SIZE ${player.size} • ${roleText}</text>`;
 
   document.getElementById("jersey-svg-stage").innerHTML = `
     <svg viewBox="0 0 260 256" width="275" height="270" role="img" aria-label="Custom Jersey ${studioState.view} view">
@@ -170,7 +196,14 @@ function renderPricingAndSizes() {
   document.getElementById("sum-count").textContent = `${count} Player${count === 1 ? "" : "s"}`;
   document.getElementById("sum-base").textContent = formatINR(base);
   document.getElementById("sum-unit").textContent = formatINR(effectiveUnit);
-  document.getElementById("sum-total").textContent = formatINR(total);
+
+  const totalEl = document.getElementById("sum-total");
+  if (lastSquadTotal !== null && lastSquadTotal !== total && window.MotionFX) {
+    window.MotionFX.animatePrice(totalEl, lastSquadTotal, total);
+  } else {
+    totalEl.textContent = formatINR(total);
+  }
+  lastSquadTotal = total;
 
   const discEl = document.getElementById("sum-discount");
   if (discountPct > 0) {
@@ -336,6 +369,7 @@ async function loadKitById(kitId) {
     studioState.selectedIndex = 0;
     syncControlsFromState();
     renderRosterTable();
+    popJerseyStage();
     showSavedKitBanner(kit);
     showToast(`LOADED ${kit.kit_id}`);
   } catch {
@@ -344,19 +378,13 @@ async function loadKitById(kitId) {
 }
 
 function bindStudioEvents() {
-  // Front / Back view toggle
+  // Front / Back view toggle (Motion spring 3D flip)
   document.getElementById("btn-view-front").addEventListener("click", () => {
-    studioState.view = "front";
-    document.getElementById("btn-view-front").classList.add("active");
-    document.getElementById("btn-view-back").classList.remove("active");
-    renderJerseySVG();
+    flipJerseyTo("front");
   });
 
   document.getElementById("btn-view-back").addEventListener("click", () => {
-    studioState.view = "back";
-    document.getElementById("btn-view-back").classList.add("active");
-    document.getElementById("btn-view-front").classList.remove("active");
-    renderJerseySVG();
+    flipJerseyTo("back");
   });
 
   // Identity inputs
@@ -368,6 +396,7 @@ function bindStudioEvents() {
   document.getElementById("sport-select").addEventListener("change", (e) => {
     studioState.kit.sport = e.target.value;
     renderJerseySVG();
+    popJerseyStage();
   });
 
   // Chip groups (sleeve, collar, pattern)
@@ -381,6 +410,7 @@ function bindStudioEvents() {
       btn.classList.add("active");
       renderPricingAndSizes();
       renderJerseySVG();
+      popJerseyStage();
     });
   });
 
@@ -406,6 +436,7 @@ function bindStudioEvents() {
       studioState.kit.text_color = t;
       syncControlsFromState();
       renderJerseySVG();
+      popJerseyStage();
     });
   });
 
@@ -418,6 +449,7 @@ function bindStudioEvents() {
     card.classList.add("active");
     renderPricingAndSizes();
     renderJerseySVG();
+    popJerseyStage();
   });
 
   // Add player button
@@ -482,11 +514,14 @@ function bindStudioEvents() {
     const action = btn.dataset.action;
 
     if (action === "preview") {
+      const wasBack = studioState.view === "back";
       studioState.selectedIndex = idx;
-      studioState.view = "back";
-      document.getElementById("btn-view-back").classList.add("active");
-      document.getElementById("btn-view-front").classList.remove("active");
       renderRosterTable();
+      if (wasBack) {
+        popJerseyStage();
+      } else {
+        flipJerseyTo("back");
+      }
     } else if (action === "remove" && studioState.kit.roster.length > 1) {
       studioState.kit.roster.splice(idx, 1);
       studioState.selectedIndex = Math.min(studioState.selectedIndex, studioState.kit.roster.length - 1);

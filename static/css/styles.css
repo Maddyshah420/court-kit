@@ -109,11 +109,15 @@ select {
   gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  transition: border-color var(--transition), background var(--transition);
+  transition: transform 0.16s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .icon-btn:hover {
   border-color: var(--volt);
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
 }
 
 .cart-badge {
@@ -123,6 +127,11 @@ select {
   padding: 0.08rem 0.45rem;
   border-radius: 2px;
   font-size: 0.75rem;
+}
+
+.cart-badge.pop {
+  display: inline-block;
+  animation: badgePop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .menu-toggle {
@@ -166,7 +175,15 @@ select {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  transition: transform 0.16s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 .btn-primary {
@@ -395,19 +412,25 @@ select {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transition: border-color var(--transition), transform var(--transition);
+  
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s ease,
+              border-color 0.24s ease;
 }
 
+
+
 .product-card:hover {
+  transform: translateY(-6px);
   border-color: var(--bg-ink);
-  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(14, 16, 18, 0.1);
 }
 
 .product-media {
   position: relative;
   background: #ffffff;
   border-bottom: 1px solid var(--border);
-  padding: 2.25rem 1rem 0.75rem; /* Keeps badges clear of the top of the jersey */
+  padding: 1.75rem 0.75rem 0.75rem;
   height: 250px;
   display: flex;
   align-items: center;
@@ -416,12 +439,22 @@ select {
 }
 
 .product-photo {
-  max-width: 150%;
-  max-height: 150%;
+  max-width: 100%;
+  max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
   display: block;
+}
+
+.product-photo,
+.product-media svg {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .product-photo,
+.product-card:hover .product-media svg {
+  transform: scale(1.07);
 }
 
 .product-badge {
@@ -583,7 +616,7 @@ select {
   z-index: 90;
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--transition);
+  transition: opacity 0.25s ease;
 }
 
 .drawer-backdrop.open {
@@ -602,7 +635,7 @@ select {
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
-  transition: transform 220ms ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   border-left: 1px solid var(--border);
 }
 
@@ -736,6 +769,31 @@ select {
   flex-wrap: wrap;
 }
 
+/* Keyframes & Accessibility */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes badgePop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.38); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
   .hero-grid,
@@ -772,4 +830,170 @@ select {
   .hero {
     padding: 2.25rem 0 2.75rem;
   }
+}
+/* === Step 1: Laser-Scan Hero Jersey & 3D Tilt === */
+.hero-svg-stage {
+  position: relative;
+  overflow: hidden;
+  perspective: 900px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.hero-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(212, 255, 0, 0.22),
+    transparent 70%
+  );
+}
+
+.hero-visual-card:hover .hero-spotlight {
+  opacity: 1;
+}
+
+.hero-jersey-wrap {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.14s ease-out;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
+}
+
+/* Glowing laser beam + trailing scan veil */
+.laser-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -70px;
+  height: 58px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(212, 255, 0, 0) 0%,
+    rgba(212, 255, 0, 0.28) 92%,
+    #d4ff00 100%
+  );
+  border-bottom: 3px solid #d4ff00;
+  box-shadow: 0 4px 22px rgba(212, 255, 0, 0.85);
+}
+
+.laser-beam.scanning {
+  animation: laserSweep 0.68s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes laserSweep {
+  0% {
+    top: -64px;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 108%;
+    opacity: 0;
+  }
+}
+
+.hero-kit-hud {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.65rem;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+  pointer-events: none;
+}
+
+.hero-kit-hud .hud-active {
+  color: var(--volt);
+  font-weight: 700;
+}
+/* === Step 2: Interactive Neon-Spotlight Hero Grid === */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-tactical-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Subtle always-visible court grid */
+.hero-grid-base {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Bright neon-volt grid + intersection dots revealed around the cursor */
+.hero-grid-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(212, 255, 0, 0.95) 1.5px, transparent 0),
+    linear-gradient(to right, rgba(212, 255, 0, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 255, 0, 0.45) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(
+    280px circle at var(--hx, 70%) var(--hy, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(
+    280px circle at var(--hx, 70%) var(--hy, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    transparent 75%
+  );
+}
+
+/* Soft ambient volt aura behind cursor */
+.hero-cursor-aura {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  background: radial-gradient(
+    360px circle at var(--hx, 70%) var(--hy, 50%),
+    rgba(212, 255, 0, 0.12),
+    transparent 70%
+  );
+}
+
+.hero-tactical-bg.is-active .hero-grid-glow,
+.hero-tactical-bg.is-active .hero-cursor-aura {
+  opacity: 1;
 }

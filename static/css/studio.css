@@ -524,3 +524,30 @@
     flex: 1;
   }
 }
+/* === Motion.dev 3D Stage & Control Polish === */
+#jersey-svg-stage {
+  perspective: 900px;
+}
+
+#jersey-svg-stage svg {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.fabric-card,
+.preset-btn,
+.row-btn,
+.view-toggle button {
+  transition: transform 0.16s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.fabric-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--bg-ink);
+}
+
+.chip-btn:active,
+.preset-btn:active,
+.row-btn:active {
+  transform: scale(0.96);
+}
