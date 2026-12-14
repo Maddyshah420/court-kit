@@ -363,4 +363,215 @@ function initHeroTacticalGrid() {
 }
 
 initHeroTacticalGrid();
+/* === Step 3: Scroll-Reactive Kinetic Volt Ribbon === */
+function initKineticRibbon() {
+  const hero = document.querySelector(".hero");
+  if (!hero || document.querySelector(".kinetic-ribbon")) return;
+
+  const items = [
+    { tag: "LIVE", text: "CUSTOM SQUAD KITS" },
+    { tag: "155 GSM", text: "PRO DRY-FIT SUBLIMATION" },
+    { tag: "15% OFF", text: "12+ BULK TEAM PRICING" },
+    { tag: "0 DUPES", text: "ROSTER NUMBER GUARD" },
+    { tag: "CSV", text: "1-CLICK VENDOR PRINT SHEET" },
+    { tag: "STUDIO", text: "REAL-TIME FRONT & BACK VIEW" },
+  ];
+
+  const groupMarkup = items
+    .concat(items)
+    .map(
+      (item) => `
+        <span class="kinetic-item">
+          <span class="kinetic-pill">${item.tag}</span>
+          <span>${item.text}</span>
+          <span class="kinetic-sep">//</span>
+        </span>`
+    )
+    .join("");
+
+  const ribbon = document.createElement("div");
+  ribbon.className = "kinetic-ribbon";
+  ribbon.setAttribute("aria-label", "COURT/KIT Highlights");
+  ribbon.innerHTML = `
+    <div class="kinetic-track">
+      <div class="kinetic-group">${groupMarkup}</div>
+      <div class="kinetic-group" aria-hidden="true">${groupMarkup}</div>
+    </div>
+  `;
+
+  hero.insertAdjacentElement("afterend", ribbon);
+
+  if (reduceMotion) return;
+
+  const track = ribbon.querySelector(".kinetic-track");
+  const firstGroup = ribbon.querySelector(".kinetic-group");
+
+  let x = 0;
+  let lastScrollY = window.scrollY;
+  let scrollBoost = 0;
+  let isHovered = false;
+  let hoverFactor = 1;
+  let lastTime = performance.now();
+  const baseSpeed = 68; // pixels per second
+
+  ribbon.addEventListener("mouseenter", () => {
+    isHovered = true;
+  });
+
+  ribbon.addEventListener("mouseleave", () => {
+    isHovered = false;
+  });
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      const currentY = window.scrollY;
+      const dy = currentY - lastScrollY;
+      lastScrollY = currentY;
+      scrollBoost = Math.max(-750, Math.min(750, scrollBoost + dy * 7));
+    },
+    { passive: true }
+  );
+
+  function tick(now) {
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+
+    // Smoothly decay scroll boost back to steady drift
+    scrollBoost *= Math.pow(0.9, dt * 60);
+    if (Math.abs(scrollBoost) < 0.5) scrollBoost = 0;
+
+    // Smooth slowdown on hover
+    const targetHover = isHovered ? 0.18 : 1;
+    hoverFactor += (targetHover - hoverFactor) * Math.min(1, dt * 10);
+
+    const loopWidth = firstGroup.offsetWidth;
+    if (loopWidth > 0) {
+      x += (baseSpeed + scrollBoost) * hoverFactor * dt;
+      x = ((x % loopWidth) + loopWidth) % loopWidth;
+      track.style.transform = `translate3d(${-x}px, 0, 0)`;
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+}
+
+initKineticRibbon();
+/* === Step 4: 3D Spotlight Product Cards & Fly-to-Bag === */
+function initSpotlightCards() {
+  if (reduceMotion) return;
+
+  let activeCard = null;
+
+  function clearActiveCard() {
+    if (!activeCard) return;
+    activeCard.classList.remove("is-tilting");
+    activeCard.style.transform = "";
+    activeCard = null;
+  }
+
+  document.addEventListener("mousemove", (e) => {
+    const card = e.target.closest(".product-card");
+    if (activeCard && activeCard !== card) {
+      clearActiveCard();
+    }
+    if (!card) return;
+
+    activeCard = card;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const rx = (y / rect.height - 0.5) * -12;
+    const ry = (x / rect.width - 0.5) * 12;
+
+    card.style.setProperty("--cx", `${x}px`);
+    card.style.setProperty("--cy", `${y}px`);
+    card.classList.add("is-tilting");
+    card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px)`;
+  });
+
+  document.addEventListener("mouseleave", clearActiveCard);
+  window.addEventListener("scroll", clearActiveCard, { passive: true });
+}
+
+function initFlyToBag() {
+  if (reduceMotion) return;
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".product-card button");
+    if (!btn) return;
+
+    const isAddBtn =
+      btn.hasAttribute("data-add-cart") ||
+      btn.hasAttribute("data-add") ||
+      /add|bag|cart/i.test(btn.textContent || "");
+    if (!isAddBtn) return;
+
+    const card = btn.closest(".product-card");
+    const media = card?.querySelector(".product-photo, .product-media svg");
+    const bagBtn =
+      document.querySelector(".nav-actions .icon-btn") ||
+      document.querySelector("[data-cart-count]")?.closest("button") ||
+      document.querySelector("[data-cart-count]");
+
+    if (!media || !bagBtn) return;
+
+    const startRect = media.getBoundingClientRect();
+    const endRect = bagBtn.getBoundingClientRect();
+
+    // Create a crisp flying thumbnail
+    const size = Math.min(110, Math.max(76, startRect.width * 0.55));
+    const ghost = document.createElement("div");
+    ghost.className = "fly-ghost";
+    ghost.style.width = `${size}px`;
+    ghost.style.height = `${size}px`;
+    ghost.appendChild(media.cloneNode(true));
+    document.body.appendChild(ghost);
+
+    const startX = startRect.left + startRect.width / 2;
+    const startY = startRect.top + startRect.height / 2;
+    const endX = endRect.left + endRect.width / 2;
+    const endY = endRect.top + endRect.height / 2;
+
+    // Arc control point lifted upward so the flight curves cleanly
+    const ctrlX = (startX + endX) / 2;
+    const ctrlY = Math.min(startY, endY) - Math.min(180, Math.max(95, Math.abs(endX - startX) * 0.25));
+
+    const duration = 620;
+    const startTime = performance.now();
+
+    function step(now) {
+      const raw = Math.min(1, (now - startTime) / duration);
+      // Cubic ease-in-out
+      const t = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+
+      const inv = 1 - t;
+      const x = inv * inv * startX + 2 * inv * t * ctrlX + t * t * endX;
+      const y = inv * inv * startY + 2 * inv * t * ctrlY + t * t * endY;
+      const scale = 1 - t * 0.74;
+      const rot = t * 18;
+      const opacity = raw > 0.82 ? Math.max(0, 1 - (raw - 0.82) / 0.18) : 1;
+
+      ghost.style.transform = `translate3d(${x - size / 2}px, ${y - size / 2}px, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+      ghost.style.opacity = opacity.toFixed(2);
+
+      if (raw < 1) {
+        requestAnimationFrame(step);
+      } else {
+        ghost.remove();
+        bagBtn.classList.remove("bag-impact");
+        void bagBtn.offsetWidth;
+        bagBtn.classList.add("bag-impact");
+        window.MotionFX?.popCart();
+      }
+    }
+
+    requestAnimationFrame(step);
+  });
+}
+
+initSpotlightCards();
+initFlyToBag();
 initScrollReveals();
